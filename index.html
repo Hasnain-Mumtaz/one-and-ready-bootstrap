@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>One & Ready</title>
+    <link rel="icon" type="image/svg+xml" href="./images/ONE & READY.svg" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <!-- Google Fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Poppins: Light(300) to Black(900) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Clash Display: Extralight(200) to Bold(700) -->
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./media.css" />
+    <link rel="stylesheet" href="./animations.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <header class="sticky-top top-0">
+      <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container">
+          <a href="./index.html" class="navbar-brand">
+            <img src="./images/Main Logo.svg" alt="Main Logo" />
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#NavID"
+            aria-controls="NavID"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div
+            class="offcanvas offcanvas-start"
+            tabindex="-1"
+            id="NavID"
+            aria-labelledby="offcanvasNavbarLabel"
+          >
+            <div class="offcanvas-header">
+              <a href="./index.html" class="navbar-brand"
+                ><img src="./images/Main Logo.svg" alt="Main Logo" />
+              </a>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="offcanvas-body">
+              <ul
+                class="navbar-nav justify-content-end flex-grow-1 gap-lg-3 fw-semibold"
+              >
+                <li class="nav-item">
+                  <a href="./index.html" class="nav-link">Drivers</a>
+                </li>
+
+                <li class="nav-item">
+                  <a href="./index.html" class="nav-link">Advertisers</a>
+                </li>
+              </ul>
+              <button class="nav-btn px-lg-3 ms-lg-4">
+                Become Our Partner
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container-fluid">
+          <div class="row p-0 position-relative">
+            <img
+              src="./images/hero-bg.jpg"
+              class="img-fluid p-0"
+              alt="Hero Background"
+            />
+            <div
+              class="hero-heading text-center position-absolute top-50 start-50 translate-middle"
+            >
+              <h1 class="hero-title mt-lg-4 mt-1 fw-bold">Rideshare</h1>
+              <h1 class="m-0 mt-lg-4 mt-3 mb-2 fw-bold">
+                <span class="hero-title px-sm-4 px-3 py-1 rounded-4"
+                  >Entertainment</span
+                >
+              </h1>
+              <p class="m-md-0 my-2 fw-semibold">
+                Let's Get The Show On The Road
+              </p>
+
+              <div
+                class="d-flex justify-content-center gap-2 hero-btn mt-2 py-0"
+              >
+                <button
+                  class="text-center px-lg-4 py-lg-1 py-2 px-4 rounded-3 btn-equal"
+                >
+                  <h2 class="m-0 p-0 fw-semibold">Advertisers</h2>
+                  <p class="fw-normal m-0 p-0">Get Started</p>
+                </button>
+                <button
+                  class="text-center px-lg-4 py-lg-1 py-2 px-3 rounded-3 bg-transparent border border-1 btn-equal"
+                >
+                  <h2 class="m-0 p-0 fw-semibold">Join us Drivers</h2>
+                  <p class="fw-normal m-0 p-0">Instant Activation</p>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section class="experience-section">
+        <div class="container">
+          <div class="row">
+            <div
+              class="col-md-6 col-12 my-3 pt-4 pb-2 ps-2 pe-4 my-md-5 ps-md-0 ps-lg-4 pe-md-5 pt-md-5 pb-5"
+            >
+              <div class="images-gallery position-relative ms-lg-0">
+                <!-- Image 1: Normal Flow. -->
+                <img
+                  src="./images/taxi-garage.jpg"
+                  alt="Taxi"
+                  class="img-fluid base-img"
+                />
+
+                <!-- Image 2: Floating over Image 1 -->
+                <img
+                  src="./images/car-interior.jpg"
+                  alt="Interior"
+                  class="img-fluid rounded-4 overlap-img position-absolute"
+                />
+
+                <!-- Play Icon: Floating over everything -->
+                <img
+                  src="./images/play-icon.svg"
+                  alt="Play"
+                  class="play-btn position-absolute"
+                />
+              </div>
+            </div>
+            <div
+              class="col-md-6 col-12 mt-3 pt-5 text-md-start text-center pb-md-0 mt-md-5 ps-md-3"
+            >
+              <div
+                class="exp-text-area my-md-5 pt-lg-5 pt-md-4 ps-md-0 pe-md-0"
+              >
+                <h1 class="exp-heading fw-bold">
+                  The One & Ready <br />
+                  Advertising <span> Experience </span>
+                </h1>
+                <p
+                  class="subtitle-line d-flex justify-content-md-start ms-auto ms-md-0 exp-paragraph fw-medium mb-md-4 mb-3 lh-base"
+                >
+                  Let’s Get The Show On The Road
+                </p>
+
+                <div
+                  class="d-flex gap-3 hero-btn exp-btn justify-content-center justify-content-md-start mb-4"
+                >
+                  <button
+                    class="px-md-2 py-md-1 py-2 px-4 rounded-3 btn-equal-exp"
+                  >
+                    <h2 class="m-0 p-0 fw-semibold">Advertisers</h2>
+                    <p class="fw-normal m-0 p-0">Get Started</p>
+                  </button>
+                  <button
+                    class="text-center px-md-2 py-md-1 py-2 px-3 rounded-3 border border-1 exp-black-btn btn-equal-exp"
+                  >
+                    <h2 class="m-0 p-0 fw-semibold">Join us Drivers</h2>
+                    <p class="fw-normal m-0 p-0">Instant Activation</p>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Sign Up Section -->
+      <section>
+        <div class="container-fluid my-3 my-md-5 overflow-hidden">
+          <div class="row gx-5 align-items-center">
+            <div class="col-12 col-md-6">
+              <div class="signup-sec mx-2">
+                <div class="intro">
+                  <p
+                    class="ms-0 ms-md-auto ps-0 me-4 me-md-0 text-center text-md-start yellow-bar justify-content-md-start fw-normal m-0"
+                  >
+                    Driver’s Signup Form
+                  </p>
+                  <h1
+                    class="driver-signup text-center text-md-start ms-0 ps-0 fw-bold"
+                  >
+                    Drivers Sign up <span> Here </span>
+                  </h1>
+                </div>
+
+                <form class="mt-4 mb-md-5 mb-3 normal-font">
+                  <div class="input-color">
+                    <!-- Name Fields -->
+                    <div class="row g-3 mb-3">
+                      <div class="name-field col-sm-6">
+                        <input
+                          type="text"
+                          class="form-control rounded-1"
+                          placeholder="First Name"
+                          aria-label="First Name"
+                        />
+                      </div>
+                      <div class="col-sm-6">
+                        <input
+                          type="text"
+                          class="form-control rounded-1"
+                          placeholder="Last Name"
+                          aria-label="Last Name"
+                        />
+                      </div>
+                    </div>
+
+                    <!-- Contact Fields -->
+                    <div class="d-flex flex-column flex-sm-row gap-3 mb-3">
+                      <input
+                        type="email"
+                        class="form-control rounded-1 w-100"
+                        placeholder="Email"
+                        aria-label="Email"
+                      />
+                      <input
+                        type="tel"
+                        class="form-control rounded-1 w-100"
+                        placeholder="Mobile Number"
+                        aria-label="Mobile Number"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Tablet & Agreement  -->
+                  <div class="row g-3 mb-4">
+                    <!-- Tablet Selection -->
+                    <div class="col-lg-6">
+                      <div class="black-bg text-white p-2 h-100">
+                        <p class="mb-2 mt-1 ps-1" style="font-size: 0.9rem">
+                          Type of tablet do you have.
+                        </p>
+                        <div class="row g-2 ps-1">
+                          <div class="col-6">
+                            <div class="form-check">
+                              <input
+                                class="form-check-input rounded-1"
+                                type="checkbox"
+                                id="tabAndroid"
+                              />
+                              <label
+                                class="form-check-label"
+                                style="font-size: 0.75rem"
+                                for="tabAndroid"
+                                >Android</label
+                              >
+                            </div>
+                            <div class="form-check mt-2">
+                              <input
+                                class="form-check-input rounded-1"
+                                type="checkbox"
+                                id="tabAmazon"
+                              />
+                              <label
+                                class="form-check-label"
+                                style="font-size: 0.75rem"
+                                for="tabAmazon"
+                                >Amazon Fire</label
+                              >
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="form-check">
+                              <input
+                                class="form-check-input rounded-1"
+                                type="checkbox"
+                                id="tabApple"
+                              />
+                              <label
+                                class="form-check-label"
+                                style="font-size: 0.75rem"
+                                for="tabApple"
+                                >Apple</label
+                              >
+                            </div>
+                            <div class="form-check mt-2">
+                              <input
+                                class="form-check-input rounded-1"
+                                type="checkbox"
+                                id="tabNone"
+                              />
+                              <label
+                                class="form-check-label"
+                                style="font-size: 0.75rem"
+                                for="tabNone"
+                                >Don't have</label
+                              >
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Agreement Selection -->
+                    <div class="col-lg-6">
+                      <div class="black-bg text-white p-2 h-100">
+                        <p class="mb-3 mt-1 ps-1" style="font-size: 0.9rem">
+                          Do you agree to be tested and called lightly?
+                        </p>
+                        <div class="d-flex gap-5 mt-4 ps-1">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="radio"
+                              name="agreeTest"
+                              id="agreeYes"
+                            />
+                            <label
+                              class="form-check-label"
+                              style="font-size: 0.75rem"
+                              for="agreeYes"
+                              >Yes</label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="radio"
+                              name="agreeTest"
+                              id="agreeNo"
+                            />
+                            <label
+                              class="form-check-label"
+                              style="font-size: 0.75rem"
+                              for="agreeNo"
+                              >No</label
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Free Mount Radio Options -->
+                  <div class="mb-3">
+                    <p class="mb-2" style="font-size: 0.9rem">
+                      Would you like us to ship you a free mount?
+                    </p>
+                    <div class="form-check mb-1">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="freeMount"
+                        id="mountYes"
+                      />
+                      <label
+                        class="form-check-label"
+                        style="font-size: 0.85rem"
+                        for="mountYes"
+                        >Yes - Ship me a free mount.</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="freeMount"
+                        id="mountNo"
+                      />
+                      <label
+                        class="form-check-label"
+                        style="font-size: 0.85rem"
+                        for="mountNo"
+                        >No - I already have one.</label
+                      >
+                    </div>
+                  </div>
+
+                  <!-- Address Information -->
+                  <div class="mb-2">
+                    <label
+                      for="fullAddress"
+                      class="form-label mb-2"
+                      style="font-size: 1rem"
+                    >
+                      Provide us with your address, so we know where you drive
+                    </label>
+                    <input
+                      type="text"
+                      id="fullAddress"
+                      class="form-control rounded-1"
+                      placeholder="Address"
+                    />
+                  </div>
+
+                  <div class="mb-2">
+                    <label
+                      for="streetAddress"
+                      class="form-label"
+                      style="font-size: 1rem"
+                    >
+                      Street Address
+                    </label>
+                    <input
+                      type="text"
+                      id="streetAddress"
+                      class="form-control rounded-1"
+                      placeholder="Address"
+                    />
+                  </div>
+
+                  <div class="row gx-3 gy-2 mb-2">
+                    <div class="col-lg-6">
+                      <label class="form-label" style="font-size: 1rem"
+                        >City</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control rounded-1"
+                        placeholder="Address"
+                        aria-label="City"
+                      />
+                    </div>
+                    <div class="col-lg-6">
+                      <label class="form-label" style="font-size: 1rem"
+                        >State/Province/Region</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control rounded-1"
+                        placeholder="Address"
+                        aria-label="State/Province/Region"
+                      />
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div
+              class="col-12 col-md-6 d-none mt-md-5 mt-3 pt-3 pt-md-5 d-md-flex justify-content-end accordion overflow-hidden"
+            >
+              <img
+                src="./images/yellow-car1.png"
+                class="hero-car-img"
+                alt="Yellow Car"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The Background Section -->
+      <section class="ad-hero-wrapper text-center pb-5">
+        <div class="container p-5 mb-5">
+          <h2 class="fw-semibold mb-5 pb-5 lh-sm">
+            Why Drive With <span>ONE & READY</span><br />
+            <span>Advertising?</span>
+          </h2>
+        </div>
+      </section>
+
+      <!-- Overlapping Card Grid -->
+      <section class="container overlap-grid">
+        <div class="row mb-5 mt-0 gy-4 gx-2 mb-md-5 pb-md-5">
+          <!-- Card 1 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm custom-ad-card mx-auto">
+              <img
+                src="./images/car-interior.jpg"
+                class="card-img-top custom-card-img"
+                alt="Entertain Passengers"
+              />
+              <div class="card-body text-center p-3">
+                <h6 class="fw-bold text-uppercase" style="font-size: 0.85rem">
+                  Entertain Passengers
+                </h6>
+                <p class="mb-0 mx-0" style="font-size: 0.8rem">
+                  Give your passengers the luxury of entertainment. We publish
+                  premium, short form content that's sure to captive your
+                  passengers.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm custom-ad-card mx-auto">
+              <img
+                src="./images/fare-paying.png"
+                class="card-img-top custom-card-img"
+                alt="EARN MORE TIPS"
+              />
+              <div class="card-body text-center p-3">
+                <h6 class="fw-bold text-uppercase" style="font-size: 0.85rem">
+                  EARN MORE TIPS
+                </h6>
+                <p class="mb-0 mx-0" style="font-size: 0.8rem">
+                  Drivers have seen a 200% increase in tips by entertaining
+                  passengers with ONE & READY Advertising.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm custom-ad-card mx-auto">
+              <img
+                src="./images/showing-detaills.png"
+                class="card-img-top custom-card-img"
+                alt="EARN HIGHER RATINGS"
+              />
+              <div class="card-body text-center p-3">
+                <h6 class="fw-bold text-uppercase" style="font-size: 0.85rem">
+                  EARN HIGHER RATINGS
+                </h6>
+                <p class="mb-0 mx-0" style="font-size: 0.8rem">
+                  Drivers continue to report positive reviews, higher tips &
+                  ratings with ONE & READY Advertising.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Card 4 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm custom-ad-card mx-auto">
+              <img
+                src="./images/buisnessman-phone.png"
+                class="card-img-top custom-card-img"
+                alt="QUALIFY FOR CAMPAIGNS"
+              />
+              <div class="card-body text-center p-3">
+                <h6 class="fw-bold text-uppercase" style="font-size: 0.85rem">
+                  QUALIFY FOR CAMPAIGNS
+                </h6>
+                <p class="mb-0 mx-0" style="font-size: 0.8rem">
+                  Drivers can qualify for paid campaigns as they become
+                  available.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="custom-footer mt-5 pt-4">
+      <div class="container">
+        <div class="row gy-4">
+          <!-- Column 1: Brand Logo -->
+          <div class="footer-logo col-12 col-lg-5 px-lg-5 pt-lg-2">
+            <img
+              src="./images/Footer-logo.svg"
+              alt="ONE & READY"
+              class="mb-3"
+            />
+            <p class="text-dark" style="font-size: 0.8rem; font-weight: 500">
+              Transforming rideshare journeys with engaging in-vehicle
+              entertainment and high-impact local advertising.
+            </p>
+          </div>
+
+          <!-- Column 2: Explore Links -->
+          <div class="col-6 col-md-4 col-lg-2 pt-lg-2">
+            <h6 class="fw-bold text-dark mb-3" style="font-size: 0.9rem">
+              Explore
+            </h6>
+            <ul class="list-unstyled mb-0 custom-footer-links">
+              <li class="mb-2"><a href="#">Press & Media</a></li>
+              <li class="mb-2"><a href="#">Driver Support</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Secondary Links -->
+          <div class="col-6 col-md-4 col-lg-2 pt-lg-2">
+            <h6
+              class="fw-bold text-dark mb-3 opacity-0"
+              style="font-size: 0.9rem"
+            >
+              &nbsp;
+            </h6>
+            <ul class="list-unstyled mb-0 custom-footer-links">
+              <li class="mb-2"><a href="#">Contact Us</a></li>
+              <li class="mb-2"><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Social Media Icons -->
+          <div class="col-12 col-md-4 col-lg-3 text-md-center pt-lg-2 pe-lg-5">
+            <h6
+              class="fw-bold text-dark mb-3 text-md-center"
+              style="font-size: 0.9rem"
+            >
+              Get in touch
+            </h6>
+            <div
+              class="d-flex gap-2 mb-2 mb-md-0 justify-content-md-end justify-content-md-center"
+            >
+              <a href="#">
+                <img
+                  src="./images/twiter-icon.svg"
+                  alt="Twitter"
+                  class="custom-img-icon"
+                />
+              </a>
+              <a href="#">
+                <img
+                  src="./images/facebook-icon.svg"
+                  alt="Facebook"
+                  class="custom-img-icon"
+                />
+              </a>
+              <a href="#">
+                <img
+                  src="./images/Instagram-icon.svg"
+                  alt="Instagram"
+                  class="custom-img-icon"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,839 @@
+/* ==========================================================================
+   ONE & READY — Ultra-Buttery Luxury UI Motion System (animations-v2.css)
+   Refined, unhurried, silk-eased transitions & staggered delays.
+   Built specifically for index.html + style.css + media.css.
+   ========================================================================== */
+
+:root {
+  /* Luxury Silk & Velvet Easing Curves (Zero harsh snap, zero rubbery bounce) */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-velvet: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-glide: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Unhurried Motion Durations */
+  --dur-micro: 0.45s;
+  --dur-ui: 0.65s;
+  --dur-card: 0.85s;
+  --dur-media: 1.05s;
+  --dur-entrance: 1.15s;
+
+  /* Responsive car horizontal offset matching media.css */
+  --car-x: 3%;
+}
+
+@media (max-width: 991.98px) {
+  :root {
+    --car-x: 15%;
+  }
+}
+
+/* ==========================================================================
+   1. GLOBAL SCROLL & RENDERING SMOOTHNESS
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   2. STICKY NAVBAR — FROSTED GLASS & SILK MICRO-INTERACTIONS
+   ========================================================================== */
+
+header.sticky-top .navbar {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background-color: rgba(248, 249, 250, 0.88) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+  transition:
+    background-color var(--dur-ui) var(--ease-glide),
+    box-shadow var(--dur-ui) var(--ease-glide);
+  animation: navVelvetDrop 0.95s var(--ease-velvet) both;
+}
+
+.navbar-brand {
+  perspective: 1200px;
+  display: inline-block;
+}
+
+.navbar-brand img {
+  transition:
+    transform var(--dur-ui) var(--ease-silk),
+    filter var(--dur-ui) var(--ease-silk);
+  will-change: transform;
+}
+
+.navbar-brand:hover img {
+  transform: perspective(1000px) rotateY(-5deg) rotateX(3deg) scale(1.03);
+  filter: drop-shadow(0 6px 14px rgba(255, 192, 1, 0.28));
+}
+
+/* Nav Links — Smooth Color & Underline Glide */
+.navbar-nav .nav-link {
+  transition:
+    color var(--dur-micro) var(--ease-silk),
+    transform var(--dur-micro) var(--ease-silk);
+}
+
+.navbar-nav .nav-link::after {
+  transition: transform 0.55s var(--ease-silk);
+}
+
+.navbar-nav .nav-link:hover {
+  transform: translateY(-1.5px);
+}
+
+/* "Become Our Partner" Button — Buttery Elevation & Satin Light Sheen */
+.nav-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--dur-ui) var(--ease-silk),
+    box-shadow var(--dur-ui) var(--ease-silk),
+    background-color 0.55s var(--ease-silk),
+    color 0.55s var(--ease-silk);
+  will-change: transform;
+}
+
+.nav-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.95s var(--ease-silk) 0.05s;
+  pointer-events: none;
+}
+
+.nav-btn:hover::before {
+  left: 145%;
+}
+
+.nav-btn:hover {
+  transform: translateY(-2.5px);
+  box-shadow: 0 12px 26px -4px rgba(255, 192, 1, 0.42);
+}
+
+.nav-btn:active {
+  transform: translateY(-0.5px) scale(0.985);
+  transition-duration: 0.2s;
+}
+
+/* Staggered Reveal Inside Mobile Offcanvas Menu */
+.offcanvas.show .navbar-nav .nav-item:nth-child(1) {
+  animation: softFadeUp 0.65s var(--ease-velvet) 0.12s both;
+}
+
+.offcanvas.show .navbar-nav .nav-item:nth-child(2) {
+  animation: softFadeUp 0.65s var(--ease-velvet) 0.22s both;
+}
+
+.offcanvas.show .nav-btn {
+  animation: softFadeUp 0.65s var(--ease-velvet) 0.32s both;
+}
+
+/* ==========================================================================
+   3. HERO SECTION — CHOREOGRAPHED STAGGERED ENTRANCE & CINEMATIC BREATHING
+   ========================================================================== */
+
+.hero-section .row {
+  overflow: hidden;
+  background-color: #161616;
+}
+
+/* Ultra-slow, subtle depth breathing on hero background */
+.hero-section .row > img.img-fluid {
+  transform-origin: center center;
+  animation: heroAmbientBreathe 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Preserve Bootstrap .translate-middle while creating a soft 3D stage */
+.hero-heading {
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  width: 92%;
+  max-width: 960px;
+}
+
+/* Step 1 (0.15s delay): "Rideshare" */
+.hero-heading > h1:first-of-type {
+  opacity: 0;
+  animation: heroTitleGlide var(--dur-entrance) var(--ease-velvet) 0.15s
+    forwards;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Step 2 (0.36s delay): "Entertainment" Badge */
+.hero-heading > h1:nth-of-type(2) {
+  opacity: 0;
+  animation: heroBadgeGlide var(--dur-entrance) var(--ease-velvet) 0.36s
+    forwards;
+}
+
+.hero-heading > h1:nth-of-type(2) span.hero-title {
+  display: inline-block;
+  box-shadow: 0 10px 30px rgba(255, 192, 1, 0.28);
+  animation: badgeSoftGlow 5.5s ease-in-out 1.6s infinite;
+  transition:
+    transform var(--dur-ui) var(--ease-silk),
+    box-shadow var(--dur-ui) var(--ease-silk);
+}
+
+.hero-heading > h1:nth-of-type(2) span.hero-title:hover {
+  transform: perspective(1200px) rotateX(4deg) translateY(-2px) scale(1.025);
+  box-shadow: 0 16px 38px rgba(255, 192, 1, 0.5);
+}
+
+/* Step 3 (0.58s delay): "Let's Get The Show On The Road" */
+.hero-heading > p {
+  opacity: 0;
+  animation: heroSubtitleGlide 1.1s var(--ease-velvet) 0.58s forwards;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* Step 4 (0.80s delay): Hero CTA Buttons */
+.hero-heading .hero-btn {
+  opacity: 0;
+  animation: heroButtonsGlide 1.1s var(--ease-velvet) 0.8s forwards;
+}
+
+/* Universal Buttery 3D Buttons (.hero-btn & .exp-btn) */
+.hero-btn button {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--dur-ui) var(--ease-silk),
+    box-shadow var(--dur-ui) var(--ease-silk),
+    background-color 0.5s var(--ease-silk),
+    border-color 0.5s var(--ease-silk);
+  will-change: transform;
+}
+
+.hero-btn button::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -135%;
+  width: 65%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.38),
+    transparent
+  );
+  transform: rotate(22deg);
+  transition: left 0.9s var(--ease-silk) 0.04s;
+  pointer-events: none;
+}
+
+.hero-btn button:hover::after {
+  left: 150%;
+}
+
+.hero-btn button:hover {
+  transform: perspective(1000px) translateY(-3px) rotateX(3deg);
+  box-shadow: 0 12px 28px -4px rgba(255, 192, 1, 0.45);
+}
+
+.hero-btn button:last-of-type:hover {
+  box-shadow: 0 12px 28px -4px rgba(255, 255, 255, 0.25);
+}
+
+.hero-btn button:active {
+  transform: translateY(-0.5px) scale(0.985);
+  transition-duration: 0.2s;
+}
+
+/* ==========================================================================
+   4. EXPERIENCE SECTION — SOFT MULTI-PLANE 3D PARALLAX GALLERY
+   ========================================================================== */
+
+.images-gallery {
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.base-img {
+  transition:
+    transform var(--dur-media) var(--ease-silk),
+    box-shadow var(--dur-media) var(--ease-silk);
+  will-change: transform;
+}
+
+.overlap-img {
+  animation: weightlessFloat 7.5s ease-in-out infinite;
+  transition:
+    transform var(--dur-media) var(--ease-silk),
+    box-shadow var(--dur-media) var(--ease-silk);
+  will-change: transform;
+}
+
+/* Gentle, architectural 3D separation on gallery hover */
+.images-gallery:hover .base-img {
+  transform: perspective(1600px) rotateY(4.5deg) rotateX(2deg) translateZ(-8px);
+  box-shadow: -12px 18px 38px rgba(0, 0, 0, 0.32);
+}
+
+.images-gallery:hover .overlap-img {
+  animation-play-state: paused;
+  transform: perspective(1600px) rotateY(-5.5deg) rotateX(3deg)
+    translate3d(6px, -8px, 28px) scale(1.025);
+  box-shadow: 14px 22px 44px rgba(0, 0, 0, 0.38);
+}
+
+/* Play Icon — Smooth Breathing Glow & Delayed Foreground Lift */
+.play-btn {
+  border-radius: 50%;
+  cursor: pointer;
+  animation: playCalmBreath 4s ease-in-out infinite;
+  transition:
+    transform var(--dur-card) var(--ease-silk) 0.08s,
+    filter var(--dur-card) var(--ease-silk) 0.08s;
+  will-change: transform;
+}
+
+.images-gallery:hover .play-btn {
+  animation-play-state: paused;
+  transform: perspective(1200px) translateZ(45px) scale(1.1);
+  filter: drop-shadow(0 10px 22px rgba(255, 192, 1, 0.55));
+}
+
+.play-btn:active {
+  transform: scale(0.96) !important;
+  transition-duration: 0.2s;
+}
+
+/* Experience Typography & Accent Line Glide */
+.exp-heading span {
+  display: inline-block;
+  transition:
+    transform var(--dur-ui) var(--ease-silk),
+    text-shadow var(--dur-ui) var(--ease-silk);
+}
+
+.exp-text-area:hover .exp-heading span {
+  transform: translateY(-1.5px);
+  text-shadow: 0 6px 18px rgba(255, 192, 1, 0.25);
+}
+
+.subtitle-line::before,
+.yellow-bar::before {
+  transition: width 0.75s var(--ease-silk);
+}
+
+.exp-text-area:hover .subtitle-line::before,
+.signup-sec:hover .yellow-bar::before {
+  width: 56px;
+}
+
+/* ==========================================================================
+   5. DRIVER SIGNUP FORM & VELVET CAR SUSPENSION
+   ========================================================================== */
+
+.signup-sec .form-control {
+  transition:
+    transform var(--dur-micro) var(--ease-silk),
+    border-color var(--dur-micro) var(--ease-silk),
+    box-shadow var(--dur-micro) var(--ease-silk),
+    background-color var(--dur-micro) var(--ease-silk);
+}
+
+.signup-sec .form-control:hover {
+  border-color: rgba(255, 192, 1, 0.65);
+}
+
+.signup-sec .form-control:focus {
+  transform: translateY(-1.5px);
+  border-color: var(--brand-yellow);
+  box-shadow:
+    0 8px 22px rgba(255, 192, 1, 0.15),
+    0 0 0 3px rgba(255, 192, 1, 0.18);
+}
+
+/* Dark Selection Cards (.black-bg) — Silky Lift & Checked Illumination */
+.signup-sec .black-bg {
+  border: 1.5px solid transparent;
+  transition:
+    transform var(--dur-ui) var(--ease-silk),
+    box-shadow var(--dur-ui) var(--ease-silk),
+    border-color var(--dur-ui) var(--ease-silk);
+}
+
+.signup-sec .black-bg:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 192, 1, 0.45);
+  box-shadow: 0 12px 26px -4px rgba(0, 0, 0, 0.2);
+}
+
+.signup-sec .black-bg:has(input:checked) {
+  border-color: var(--brand-yellow);
+  box-shadow: 0 12px 28px -4px rgba(255, 192, 1, 0.24);
+}
+
+.signup-sec .form-check-input {
+  cursor: pointer;
+  transition:
+    background-color 0.35s var(--ease-silk),
+    border-color 0.35s var(--ease-silk),
+    box-shadow 0.35s var(--ease-silk),
+    transform 0.35s var(--ease-silk);
+}
+
+.signup-sec .form-check-label {
+  cursor: pointer;
+  transition:
+    color 0.35s var(--ease-silk),
+    opacity 0.35s var(--ease-silk);
+}
+
+.signup-sec .form-check-input:checked {
+  background-color: var(--brand-yellow);
+  border-color: var(--brand-yellow);
+  transform: scale(1.06);
+}
+
+/* Yellow Car — Preserves --car-x offset with unhurried suspension float */
+.hero-car-img {
+  transform: translate3d(var(--car-x), 0, 0);
+  animation: carVelvetFloat 6s ease-in-out infinite;
+  transition:
+    transform var(--dur-media) var(--ease-silk),
+    filter var(--dur-media) var(--ease-silk);
+  will-change: transform;
+}
+
+.hero-car-img:hover {
+  animation-play-state: paused;
+  transform: perspective(1500px)
+    translate3d(calc(var(--car-x) - 1.5%), -6px, 16px) rotateY(-2.5deg)
+    scale(1.015);
+  filter: drop-shadow(-14px 18px 26px rgba(0, 0, 0, 0.22));
+}
+
+/* ==========================================================================
+   6. "WHY DRIVE WITH ONE & READY" — LUXURY 3D GLASS-SHEEN CARDS
+   ========================================================================== */
+
+.overlap-grid {
+  perspective: 1800px;
+}
+
+.custom-ad-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform var(--dur-card) var(--ease-silk),
+    box-shadow var(--dur-card) var(--ease-silk),
+    background-color var(--dur-ui) var(--ease-silk);
+  will-change: transform;
+}
+
+/* Soft Satin Reflection Sweep Across Card */
+.custom-ad-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    transparent 22%,
+    rgba(255, 255, 255, 0.45) 48%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 78%
+  );
+  transform: translateX(-145%);
+  transition: transform 1.1s var(--ease-silk) 0.06s;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.custom-ad-card:hover::after {
+  transform: translateX(145%);
+}
+
+/* Subtle, Balanced 3D Card Tilt on Hover */
+.overlap-grid .col-12:nth-child(odd) .custom-ad-card:hover {
+  transform: perspective(1500px) translateY(-10px) rotateX(3.5deg) rotateY(3deg)
+    scale(1.02);
+  box-shadow:
+    -10px 24px 42px -8px rgba(0, 0, 0, 0.16),
+    0 0 0 1.5px rgba(255, 192, 1, 0.55) !important;
+}
+
+.overlap-grid .col-12:nth-child(even) .custom-ad-card:hover {
+  transform: perspective(1500px) translateY(-10px) rotateX(3.5deg)
+    rotateY(-3deg) scale(1.02);
+  box-shadow:
+    10px 24px 42px -8px rgba(0, 0, 0, 0.16),
+    0 0 0 1.5px rgba(255, 192, 1, 0.55) !important;
+}
+
+/* Editorial Slow Image Zoom Inside Card */
+.custom-card-img {
+  transition:
+    transform var(--dur-media) var(--ease-silk),
+    filter var(--dur-card) var(--ease-silk);
+  will-change: transform;
+}
+
+.custom-ad-card:hover .custom-card-img {
+  transform: scale(1.06);
+  filter: contrast(1.03) saturate(1.05);
+}
+
+/* Layered Text Float Inside Card Body */
+.custom-ad-card .card-body h6 {
+  transition:
+    transform var(--dur-ui) var(--ease-silk) 0.04s,
+    color var(--dur-micro) var(--ease-silk);
+}
+
+.custom-ad-card .card-body p {
+  transition:
+    transform var(--dur-ui) var(--ease-silk) 0.08s,
+    opacity var(--dur-micro) var(--ease-silk);
+}
+
+.custom-ad-card:hover .card-body h6 {
+  transform: translateY(-2px);
+  color: #000000;
+}
+
+.custom-ad-card:hover .card-body p {
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   7. FOOTER — SILK LINKS & GENTLE 3D SOCIAL ICONS
+   ========================================================================== */
+
+.footer-logo img {
+  transition: transform var(--dur-ui) var(--ease-silk);
+}
+
+.footer-logo img:hover {
+  transform: scale(1.025);
+}
+
+.custom-footer-links a {
+  position: relative;
+  display: inline-block;
+  transition:
+    transform var(--dur-micro) var(--ease-silk),
+    color var(--dur-micro) var(--ease-silk);
+}
+
+.custom-footer-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--brand-dark);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.55s var(--ease-silk);
+}
+
+.custom-footer-links a:hover {
+  transform: translateX(4px);
+  color: #000000;
+}
+
+.custom-footer-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.custom-img-icon {
+  transition:
+    transform var(--dur-ui) var(--ease-silk),
+    filter var(--dur-ui) var(--ease-silk);
+  will-change: transform;
+}
+
+.custom-footer a:hover .custom-img-icon {
+  transform: perspective(800px) translateY(-4px) rotateY(10deg) scale(1.1);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.22));
+}
+
+/* ==========================================================================
+   8. SCROLL-DRIVEN STAGGERED 3D REVEALS (Progressive Enhancement)
+   ========================================================================== */
+
+@supports (animation-timeline: view()) {
+  .experience-section .images-gallery {
+    animation: scrollSoftGalleryIn linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 36%;
+  }
+
+  .experience-section .exp-text-area {
+    animation: scrollSoftSlideLeft linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+
+  .signup-sec {
+    animation: scrollSoftSlideRight linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 34%;
+  }
+
+  .ad-hero-wrapper h2 {
+    animation: scrollSoftTitleIn linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 38%;
+  }
+
+  /* Staggered Card Cascade via Offset Scroll Ranges */
+  .overlap-grid .col-12:nth-child(1) .custom-ad-card {
+    animation: scrollSoftCardIn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+
+  .overlap-grid .col-12:nth-child(2) .custom-ad-card {
+    animation: scrollSoftCardIn linear both;
+    animation-timeline: view();
+    animation-range: entry 7% cover 35%;
+  }
+
+  .overlap-grid .col-12:nth-child(3) .custom-ad-card {
+    animation: scrollSoftCardIn linear both;
+    animation-timeline: view();
+    animation-range: entry 14% cover 42%;
+  }
+
+  .overlap-grid .col-12:nth-child(4) .custom-ad-card {
+    animation: scrollSoftCardIn linear both;
+    animation-timeline: view();
+    animation-range: entry 21% cover 49%;
+  }
+}
+
+/* ==========================================================================
+   9. KEYFRAMES — VELVET & SILK CURVES
+   ========================================================================== */
+
+@keyframes navVelvetDrop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes softFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroAmbientBreathe {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.055) translate3d(-0.6%, -0.6%, 0);
+  }
+}
+
+@keyframes heroTitleGlide {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateX(-16deg) translate3d(0, 28px, -24px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateX(0deg) translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroBadgeGlide {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateX(-12deg) scale(0.93)
+      translate3d(0, 26px, -20px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateX(0deg) scale(1) translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes badgeSoftGlow {
+  0%,
+  100% {
+    box-shadow: 0 10px 28px rgba(255, 192, 1, 0.28);
+  }
+  50% {
+    box-shadow: 0 14px 36px rgba(255, 192, 1, 0.52);
+  }
+}
+
+@keyframes heroSubtitleGlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroButtonsGlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes weightlessFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes playCalmBreath {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 192, 1, 0.35);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px 4px rgba(255, 192, 1, 0.35);
+  }
+}
+
+@keyframes carVelvetFloat {
+  0%,
+  100% {
+    transform: translate3d(var(--car-x), 0px, 0);
+  }
+  50% {
+    transform: translate3d(var(--car-x), -5px, 0);
+  }
+}
+
+@keyframes scrollSoftGalleryIn {
+  from {
+    opacity: 0.15;
+    transform: perspective(1500px) rotateY(7deg) translate3d(-26px, 16px, 0)
+      scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1500px) rotateY(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes scrollSoftSlideLeft {
+  from {
+    opacity: 0.15;
+    transform: translate3d(26px, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scrollSoftSlideRight {
+  from {
+    opacity: 0.15;
+    transform: translate3d(-24px, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scrollSoftTitleIn {
+  from {
+    opacity: 0.15;
+    transform: perspective(1400px) rotateX(-12deg) translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1400px) rotateX(0deg) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scrollSoftCardIn {
+  from {
+    opacity: 0.15;
+    transform: perspective(1400px) rotateX(-10deg) translate3d(0, 32px, 0)
+      scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1400px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   10. ACCESSIBILITY — REDUCED MOTION SAFEGUARD
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-heading > h1:first-of-type,
+  .hero-heading > h1:nth-of-type(2),
+  .hero-heading > p,
+  .hero-heading .hero-btn {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
